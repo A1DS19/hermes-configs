@@ -20,15 +20,18 @@ Creates `~/.hermes/profiles/dev` and a `dev` launcher (`dev` == `hermes -p dev`)
 
 ## Post-import setup
 ```bash
-# 1. Credentials (excluded by design): recreate ~/.hermes/profiles/dev/.env, then:
-hermes -p dev login                 # re-auth providers (rebuilds auth.json)
+# 1. Authenticate providers (`hermes login` was removed — use `hermes auth`):
+hermes -p dev auth add openai-codex --type oauth   # base model gpt-5.5 (ChatGPT OAuth, no API key)
+hermes -p dev auth add nous --type oauth           # free fallback (stepfun/step-3.7-flash:free)
+#    Recreate ~/.hermes/profiles/dev/.env only for API-key secrets (messaging, web search, etc.).
 
 # 2. Sync cron scripts into the profile + external deps:
 bash ~/.hermes/profiles/dev/skills/devops/daily-intel/scripts/setup.sh
 claude /login                       # Claude Code (MCP bridge + research synthesis)
 gh auth login                       # GitHub CLI (CI digest)
 
-# 3. Recreate the cron jobs so the scheduler registers them:
+# 3. Cron jobs are carried in the archive (cron/jobs.json) and restored on import —
+#    verify with step 4. Recreate only if `cron list` shows them missing:
 hermes -p dev cron create '0 9 * * *'  --no-agent --script ci-digest.sh     --name failing-ci-digest --deliver local
 hermes -p dev cron create '30 7 * * *' --no-agent --script research-brief.sh --name daily-research    --deliver local
 

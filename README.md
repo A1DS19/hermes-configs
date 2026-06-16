@@ -34,7 +34,7 @@ git add -A && git commit -m "Update dev profile export"
 ```bash
 hermes profile import dev.tar.gz --name dev
 ```
-Then follow **[IMPORT.md](IMPORT.md)** for post-import setup (recreate `.env` + auth, sync cron scripts, recreate cron jobs, start the dev gateway, `claude /login`, `gh auth login`).
+Then follow **[IMPORT.md](IMPORT.md)** for post-import setup (authenticate the base model with `hermes -p dev auth add openai-codex --type oauth`, recreate `.env` for any API-key secrets, sync cron scripts, start the dev gateway, `claude /login`, `gh auth login`).
 
 ## What's excluded by design
 
